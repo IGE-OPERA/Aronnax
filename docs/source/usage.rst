@@ -1,5 +1,0 @@
-Usage
-=====
-
-.. autosummary::
-   :toctree: generated

@@ -21,3 +21,4 @@ build/
 *.swp
 *.swo
 .DS_Store
+.venv/

@@ -1,4 +1,12 @@
-# worker.py
+"""
+worker.py - This module contains the NEMO workers that run the model shared library and answer the backend commands.
+
+* Copyright (c) 2025 IGE-OPERA-OCEAN
+    Aronnax is released under CecILL License
+    See the `LICENSE <https://github.com/IGE-OPERA/Aronnax/blob/main/LICENSE>`_ file for details.
+
+"""
+# external module
 import sys
 import traceback
 import json
@@ -6,6 +14,7 @@ import cloudpickle
 import pickle
 import base64
 
+# nemo shared libray
 from mpi4py import MPI
 from . import nemo_py_bind
 
@@ -15,12 +24,18 @@ rank = comm.Get_rank()
 memory = {}
 
 def send_response(obj,speaker=0):
-    """ Sends structured JSON responses """
+    """ Send a structured JSON response to the backend (rank 0 by default). """
     if rank == speaker:
         print(json.dumps(obj), flush=True)
 
 def main():
+    """ 
+    Worker main loop: read one command from the backend, broadcast it to
+    all ranks, execute it on the NEMO shared library and send back the
+    answer, until a STOP command is received.
     
+    """
+
     while True:
         
         if rank == 0:

@@ -11,16 +11,16 @@
 #
 import os
 import sys
-sys.path.insert(0, os.path.abspath('../../'))
+sys.path.insert(0, os.path.abspath('../../src'))
 
-# this is to tell reathedocs not to try to document numpy which is external.
-autodoc_mock_imports = ['mpi4py','numpy','Cython']
+# this is to tell readthedocs not to try to document numpy which is external.
+autodoc_mock_imports = ['mpi4py','numpy','Cython','f90nml','cloudpickle','Aronnax.build_info','Aronnax.nemo_py_bind']
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = 'Aronnax'
-copyright = '2025, Barge Alexis, Le Sommer Julien'
+copyright = '2024-2026, Barge Alexis, Le Sommer Julien'
 author = 'Barge Alexis, Le Sommer Julien'
 release = '0.5.0'
 

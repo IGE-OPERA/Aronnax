@@ -7,8 +7,8 @@ It provides an interface to progress the Fortran main time loop, and get or set
 variables used by the Fortran core to or from the Python environment.
 
 * Copyright (c) 2025 IGE-OPERA-OCEAN
-    Aronnax is released under ...
-    See the `LICENSE <https://github.com/...>`_ file for details.
+    Aronnax is released under CecILL License
+    See the `LICENSE <https://github.com/IGE-OPERA/Aronnax/blob/main/LICENSE>`_ file for details.
 
 """
 
