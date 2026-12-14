@@ -206,8 +206,7 @@ echoes the configuration it was built against:
    python3 -c "import Aronnax"
    #> Aronnax built on NEMO config /home/jdoe/to_host/nemo_v5.0.1/cfgs/C1D_PAPA32
 
-If this prints without error, your installation is ready. Running your first ocean model is
-the subject of the :doc:`tutorial <tutorial>`.
+If this prints without error, your installation is ready.
 
 
 

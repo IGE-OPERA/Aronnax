@@ -88,6 +88,7 @@ starts from this doubled state.
    memory and the field turns frozen. Call ``impose()`` later to push it onto
    NEMO.
 
+
 When the model fails
 --------------------
 
@@ -119,6 +120,63 @@ creates a new namesake directory:
 
    After a failure, ``advance()`` calls are ignored until a fresh ``start()``
    puts the workers back to work.
+
+
+Working with new fields
+-----------------------
+
+Create fields linked to the T-points latitude ``gphit`` and longitude ``glamt`` coordinates:
+
+.. code-block:: python
+
+   lat = solver.field("glamt")
+   phi = solver.field("gphit")
+
+
+An error message appears because ``gphit`` key it not linked to any NEMO array in Aronnax source file ``field_dict.h90``.
+Modify it to create the mapping between ``gphit`` key and the corresponding NEMO array:
+
+
+
+.. code-block:: bash
+
+    vi ~/to_host/Aronnax/src/c_bind/field_dict.h90
+
+    # [...]
+    field( "gphit" , gphit , notime )
+
+
+The NEMO array for T-points latitude coordinates is in ``nemo_v5.0.1/src/OCE/DOM/dom_oce.F90``. It is defined on spatial dimensions only, so we need to specify ``notime`` in the dictionnary.
+Resinstall Aronnax and re-start a Python session in C1D_PAPA32 directory:
+
+.. code-block:: bash
+
+    # Re-install
+    cd ~/to_host/Aronnax
+    NEMO_BLD=/home/jdoe/to_host/nemo_v5.0.1/cfgs/C1D_PAPA32  pip install .
+    
+    # Python session
+    cd ~/to_host/nemo_v5.0.1/cfgs/C1D_PAPA32/EXP00/RUN
+    python3
+    
+
+The latitude array is now accessible through a Aronnax Field object:
+
+
+.. code-block :: python
+
+    import Aronnax
+
+    solver = Aronnax.NEMO(config="C1D_PAPA32_TEST", nproc=1, verbose=False)
+    solver.start()
+    
+    lat = solver.field("glamt")
+    phi = solver.field("gphit")
+    
+    lat[0][0,0,0]
+    phi[0][0,0,0]
+
+
 
 What next?
 ----------

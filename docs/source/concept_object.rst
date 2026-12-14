@@ -138,7 +138,7 @@ The consequences are simple:
   loop advancement, a frozen field stays frozen until you reload it.
 - **Writes go through.** ``field[rank] = value`` sends the new chunk
   to the target worker, which writes it directly into the Fortran
-  core — the next iterations use it.
+  core. The next iterations use it.
 - The rest of the field API is the management of the intermediate copies: push a stored
   copy back into the model, run a Python function on the workers'
   chunks, release worker memory.
