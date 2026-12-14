@@ -2,9 +2,9 @@ name: Docs
 
 on:
   push:
-    branches: [ "doc" ]
+    branches: [ "doc" , "main" ]
   pull_request:
-    branches: [ "main" , "doc" , "release" ]
+    branches: [ "v0.5.x" ]
 
 permissions:
   contents: write
