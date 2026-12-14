@@ -1,78 +1,42 @@
 # Aronnax
 
-**!! The project is currently at early development stage and may not work properly !!**
+![Python Version](https://img.shields.io/badge/Python-3.10%20%2F%203.11%20%2F%203.12-blue)
+[![C, Fortran, and MPI Required](https://img.shields.io/badge/Compilers-C%20%2F%20Fortran%20%2F%20MPI-important)](https://www.open-mpi.org/)
+[![netcdf Required](https://img.shields.io/badge/Build-netCDF%E2%80%93C%20%2F%20netCDF%E2%80%93F-important)](https://www.unidata.ucar.edu/software/netcdf/)
+[![Documentation Status](https://readthedocs.org/projects/eophis/badge/?version=latest)](https://eophis.readthedocs.io/en/latest/?badge=latest)
 
-```
-As Professor Pierre Aronnax journeyed with Captain Nemo in "Twenty Thousand Leagues Under the Sea" uncovering the ocean,
-this project carries the NEMO ocean model into the world of Python.
-```
+**Aronnax** is a Python wrapper for the ocean General Circulation Model [NEMO](https://nemo-ocean.eu/) v5.0.1. It provides an interface to expose and progress the Fortran main loop. The NEMO fields are readable and writable from Python between two calls.
 
-**Aronnax** is Python wrapper for the ocean General Circulation Model NEMO v5.0.1 - configuration ORCA1. It provides an interface to progress the Fortran main time loop, and get or set variables used by the Fortran to or from the Python environment.
+> _As Prof. Pierre Aronnax journeyed with Captain Nemo in "Twenty Thousand Leagues Under the Sea" uncovering the ocean,
+this project carries the NEMO ocean model into the world of Python._
 
-### Prerequisites
-- NEMO [v5.0.1](https://forge.nemo-ocean.eu/nemo/nemo/-/releases)
-- Python ≥ 3.10
-- MPI implementation
-- Fortran compiler
-- make
+**!! The project is currently in beta development stage and may still contain bugs !!**
 
 
-## Installation
+## Quickstart
 
-[XIOS](https://forge.ipsl.fr/ioserver) must be compiled with ```-fPIC``` flag first (or equivalent depending on your compiler). For instance:
+Follow this [tutorial](https://nemo-aronnax.readthedocs.io/en/stable/tutorial.html) to get started.
 
-```bash
-cat XIOS/arch/arch-XIOS.fcm
-  %CCOMPILER      mpicc -fPIC
-  %FCOMPILER      mpif90 -fPIC
 
-```
+## Usage, installation and test cases
 
-### 1. Compile NEMO-ORCA1 as executable
+Check out corresponding sections in [Aronnax documentation](https://nemo-aronnax.readthedocs.io/en/stable/index.html) for further informations.
 
-Get a copy of [NEMO_v5.0.1](https://forge.nemo-ocean.eu/nemo/nemo/-/releases) and set up the ORCA1 config following NEMO [standard procedure](https://sites.nemo-ocean.io/user-guide/install.html#)
 
-Compile NEMO formally with ``./makenemo`` script and ```-fPIC``` flag (or equivalent depending on your compiler). For instance:
+## How to cite
 
-```bash
-cat nemo_v5.0.1/arch/arch-NEMO.fcm
-  %FCFLAGS      -fPIC # ... ...
+``DOI TO CREATE``
 
-```
+Please use above DOI or **Cite this repository** button in the **About** section of the repository
 
-### 2. Install Python wrapper
 
-Once NEMO is compiled, go in the ORCA1 config directory:
+## Contributing
 
-```bash
-cd nemo_v5.0.1/cfgs/<ORCA1-CONFIG>
-```
+See [CONTRIBUTING.md](https://github.com/meom-group/eophis/blob/main/CONTRIBUTING.md) to get started.
 
-Clone a copy of the Aronnax repository:
 
-```bash
-git clone https://github.com/alexis-barge/Aronnax.git
-```
+## License
 
-Install package:
+Copyright &copy; IGE-OPERA
 
-```bash
-cd Aronnax
-pip install .
-```
-
-#### Development installation
-
-Aronnax can be compiled locally with no installation in packages site for development purposes:
-
-```bash
-cd Aronnax
-make dev
-```
-
-#### Clean up 
-
-```bash
-make clean      # remove compiled objects and build directories
-make veryclean  # clean and uninstall Aronnax package
-```
+Aronnax is distributed under the [CeCILL License](https://nemo-aronnax.readthedocs.io/en/stable/license.html).
