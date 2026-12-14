@@ -18,15 +18,15 @@ authors:
     country: FR
     post-code: '38400'
 #identifiers:
-#  - type: doi
-#    value:
-#  - type: url
-#    value: 'https://zenodo.org/records/14515373'
-#    description: URL of Aronnax version 0.5.0
+  - type: doi
+    value: 10.5281/zenodo.25202571
+  - type: url
+    value: 'https://doi.org/10.5281/zenodo.25202570'
+    description: URL of Aronnax version 0.5.0
 repository-code: 'https://github.com/alexis-barge/Aronnax'
 abstract: >-
   Aronnax is a Python wrapper of the ocean General Circulation 
-  Model NEMO, version 5.0.1, for the ORCA1 configuration.
+  Model NEMO, version 5.0.1.
 keywords:
   - Python
   - Fortran
@@ -34,6 +34,6 @@ keywords:
   - hybrid physics
   - Wrapper
 license: CECILL-2.0
-#commit: 0e8be458720d2d6838e860bd382cbcd8e21f673d
-#version: v1.0.0
-#date-released: '2024-09-27'
+commit: 5ec584c94ad24eb79fd8d0bb22eb92e3fcff4483
+version: v0.5.0
+date-released: '2026-12-14'
