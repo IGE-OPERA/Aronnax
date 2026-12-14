@@ -35,8 +35,8 @@ When creating a pull request, discussion will be open to decide in which branch 
 ### Branching strategy
 
 - Aronnax releases are phased with NEMO versions. 
-- Each release has a dedicated branch created from **main**, and named after the NEMO version with which it is phased. Those are dedicated for bugfixes and stabilization.
-- **main** is dedicated to any development not related to phasing.
+- Each release has a dedicated branch created from **dev**, and named after the NEMO version with which it is phased. Those are dedicated for bugfixes and stabilization.
+- **dev** is dedicated to any development not related to phasing.
 
 
 ### Coding convention
