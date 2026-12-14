@@ -25,7 +25,8 @@ Check out corresponding sections in [Aronnax documentation](https://nemo-aronnax
 
 ## How to cite
 
-``DOI TO CREATE``
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25202571.svg)](https://doi.org/10.5281/zenodo.25202571)
+
 
 Please use above DOI or **Cite this repository** button in the **About** section of the repository
 
